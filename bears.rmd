@@ -70,8 +70,41 @@ p-value is below 0.05 and the adj. R-squared is 0.5321
 
 ## Model LENGTH ~ CHEST
 
+```{r}
+plot(bears$LENGTH~CHEST,data=bears, pch=19)
+grid()
+```
 
+As the length of the bear's chest increases, the length of the bear increases
+
+```{r}
+model.4 <- lm(bears$LENGTH~bears$CHEST,data=bears)
+summary.lm(model.4)
+```
+
+p-value is below 0.05 and adj. R squared is 0.7869
 
 ## Model LENGTH ~ WEIGHT
 
+```{r}
+plot(bears$LENGTH~WEIGHT,data=bears, pch=19)
+grid()
+```
+
+As the weight of the bear increases, the length of the bear increases. curve slowly plateaus
+
+```{r}
+model.5 <- lm(bears$LENGTH~bears$WEIGHT,data=bears)
+summary.lm(model.5)
+```
+
+p-value is below 0.05 and the adj. R squared is 0.7423
+
+## Conslusion
+
+Model LENGTH~HEADWTH R^2= 0.5321  
+Model LENGTH~WEIGHT R^2= 0.7423  
+Model LENGTH~NECK R^2= 0.7476  
+Model LENGTH~CHEST R^2= 0.7869  
+Model LENGTH~HEADLEN R^2= 0.8434  
 
