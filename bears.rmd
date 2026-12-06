@@ -38,11 +38,35 @@ Then order them from worst to best by its value of Adjusted-Rsquared (bigger is 
 
 ## Model LENGTH ~ HEADLEN
 
+```{r}
+plot(bears$LENGTH~HEADLEN,data=bears, pch=19)
+grid()
+```
 
+As the length of the bear's head increases, the length of the bear increases.
+
+```{r}
+model.2 <- lm(bears$LENGTH~bears$HEADLEN,data=bears)
+summary.lm(model.2)
+```
+
+P-value is below 0.05 and the adjusted R-squared is 0.8434
 
 ## Model LENGTH ~ HeadWTH
 
+```{r}
+plot(bears$LENGTH~HEADWTH,data=bears, pch=19)
+grid()
+```
 
+As the head width of the bear increases, the length of the bear barely increases. 
+
+```{r}
+model.4 <- lm(bears$LENGTH~bears$HEADWTH,data=bears)
+summary.lm(model.4)
+```
+
+p-value is below 0.05 and the adj. R-squared is 0.5321
 
 ## Model LENGTH ~ CHEST
 
